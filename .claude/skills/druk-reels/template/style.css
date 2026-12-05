@@ -1,0 +1,44 @@
+/* «Druk-рилс»: спикер на весь экран, узкий капс по словам, субтитр по одному слову. Кадр 1080×1920. */
+@font-face { font-family: Druk; src: url(a/Druk.ttf); }
+@font-face { font-family: Hand; src: url(a/Hand.ttf); }
+@font-face { font-family: Inter; src: url(a/Inter.ttf); font-weight: 100 900; }
+@font-face { font-family: Serif; src: url(a/LoraItalic.ttf); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+body { position: relative; font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; color: #fff;
+  --y: #FFE81A; --r: #F2242E; --g: #7CFF6B; --shade: .5; }
+.scene { position: absolute; inset: 0; display: none; }
+.cam { position: absolute; inset: 0; }
+.bg { position: absolute; inset: 0; } .bg.none { background: transparent; }
+
+/* тень сверху, чтобы белый/жёлтый текст читался на светлой стене (сила — --shade на <body> или сцене) */
+#shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,var(--shade)) 0, rgba(0,0,0,calc(var(--shade)*.75)) 28%, transparent 46%, transparent 78%, rgba(0,0,0,calc(var(--shade)*.7)) 100%); }
+
+/* БЛОК ЗАГОЛОВКА: <div class="blk" style="left:..;top:..">  строки внутри  </div> */
+.blk { position: absolute; display: flex; flex-direction: column; align-items: flex-start; line-height: .92; }
+.blk.c { left: 0; right: 0; align-items: center; text-align: center; }
+.blk > div { white-space: nowrap; }
+.w { display: inline-block; margin-right: .22em; } .w:last-child { margin-right: 0; }
+/* строки: */
+.sm  { font: 600 50px/1.05 Inter; letter-spacing: -.01em; text-shadow: 0 3px 14px rgba(0,0,0,.55); }  /* белая подводка */
+.big { font: 400 210px/0.86 Druk; text-transform: uppercase; letter-spacing: .005em; text-shadow: 0 8px 30px rgba(0,0,0,.35); } /* узкий капс */
+.mid { font: 400 120px/0.9 Druk; text-transform: uppercase; text-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.it  { font: italic 600 56px/1.1 Inter; transform: skewX(-6deg); text-shadow: 0 3px 14px rgba(0,0,0,.55); } /* курсив-цитата */
+.hw  { font: 400 92px/1 Hand; color: var(--y); text-shadow: 0 3px 14px rgba(0,0,0,.45); }   /* рукописное слово */
+.y { color: var(--y); } .r { color: var(--r); } .gr { color: var(--g); } .wh { color: #fff; }
+/* слово в цветной плашке (как «мас адаммен» на жёлтом) */
+.hl { background: var(--y); color: #111; padding: 0 .18em .06em; text-shadow: none; }
+/* тёмная плашка-заголовок сверху: ТЕГІН АРАҚ = ТЕГІН МАҚТАУ */
+.bar { position: absolute; left: 70px; top: 150px; background: rgba(20,20,20,.82); padding: 18px 34px 14px; font: 400 76px/1 Druk; text-transform: uppercase; }
+/* карточка-скрин (пост, отзыв) */
+.card { position: absolute; background: #fff; color: #111; border-radius: 34px; padding: 30px 36px; font: 500 40px/1.3 Inter; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+.card b { font-weight: 700; }
+.ico { position: absolute; width: 170px; filter: drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
+
+/* субтитр: одно слово, белый, без плашки; главное слово — жёлтым */
+#sub { position: absolute; left: 40px; right: 40px; top: var(--sub-y, 1640px); text-align: center; z-index: 60;
+  font: 700 64px/1.1 Inter; letter-spacing: -.01em; }
+#sub .w { display: inline-block; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.7), 0 4px 22px rgba(0,0,0,.65); }
+#sub .w.key { color: var(--y); }
+.nosub #sub { display: none; }
